@@ -2,7 +2,7 @@
     python verify/su_play.py <movie.json> <out.json> <lib> <expansion 0|1> <watch: VI after the last input> <knob:value,...|-> [edit: stereo | cut<N> | idle]
 One fresh process = one power-on. Nothing in this file can write memory, load a state or hook the CPU: the only calls that act on the machine are
 n64_init, n64_rob_knob (before the first frame), n64_movie (controller) and n64_frame. n64_dma_log only records what the RSP copies.
-edit stereo: the stick is centred while the sound setting is on screen (polls 164 to 174), so the headset is never chosen. edit cut<N>: the last N polls are 0 (no menu press).
+edit stereo: the hand moves left before the A press at poll 163 instead of after it, so Stereo is chosen; read back as sound_mode 0 (headset is 1). edit cut<N>: the last N polls are 0 (no menu press).
 A play is called good only when level 25 is entered, the level script then stands in the loop of levels/ending/script.c, the picture is there, polls and sound go on to the end."""
 import ctypes as C, hashlib, json, pathlib, re, struct, sys, zlib
 R = pathlib.Path(__file__).resolve().parents[1]
@@ -14,8 +14,10 @@ assert romsha == "9bef1128717f958171a4afac3ed78ee2bb4e86ce"
 e = [int(v, 16) for v in json.load(open(mv))["input"]]
 last = max(i for i, v in enumerate(e) if v) + 1
 if edit == "stereo":
-    for i in range(164, 175):
-        e[i] &= 0xFFFF0000
+    for i in range(164, 175):                             # the way back to the file is already done, only y is kept
+        e[i] &= 0xFFFF00FF
+    for i in range(150, 161):                             # hand moves left BEFORE the A press at 163, so it lands on Stereo
+        e[i] = 0x8000
 elif edit.startswith("cut"):
     e = e[:last - int(edit[3:])]
 dll = R / "external" / lib / "libn64.dll"

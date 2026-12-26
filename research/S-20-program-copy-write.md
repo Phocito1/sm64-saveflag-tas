@@ -3,7 +3,7 @@ id: S-20
 title: A cleaner glitch write, the sound chip copies its own program
 level: L4 in a research build (console sound model cm) for the save flags. L1 for the stage select idea
 version: us
-status: Save flags done by input (console_run_3). Stage select by program copy disproved for the stored VCUtM pictures (track COPY below). Not reviewed
+status: Save flags done by input (console_run_3). Stage select by program copy disproved for the stored VCUtM pictures (track COPY below). Reviewed, main claims confirmed, corrections in the Review section
 time_saved_estimate: none by itself. With the stage select about 97 s against console_run_3
 ---
 # S-20 The program copy write
@@ -29,7 +29,7 @@ So the flags become `2021FFF0`, which is the instruction `addi $1, $1, -0x10`.
 
 ## Why it is sturdier
 - **The data is always the same.** It does not come from pixels, sounds or leftover registers.
-- The target, source and length come from pixels only. No register from before the wipe is used.
+- The target, source and length come from pixels only. The one register used from before the wipe holds a constant ($24 = 0x360, see the review).
 - What still has to fit: the list end (0x1D1C18) and which picture is in the buffer.
 - Any other list end, picture or handler still misses, so this is sturdier, not safe.
 
@@ -106,3 +106,43 @@ Handler, target, source and length follow from the picture and the list end alon
 
 ### Next
 Leave the program copy for the stage select. Use RESAMPLE (track sr). Come back only with a picture source with strong blue and little green.
+
+---
+## Review (skeptic, 2026-12-26, 5:39 to 6:15 PM)
+Own scripts `verify/pr_trace.py` (input only), `pr_force.py` (forced, L2), `pr_model.py`, `pr_plays.py`, `pr_colour2.py`, `pr_look*.py`; logs `runs/pr_review/`. All replays from power-on in cm (a changed research emulator).
+
+**Verdict: the mechanism stands. Track COPY stands, with the corrections below. There is no input file and no 12-phase score for a stage select by program copy. "The End" was not shown by this route.**
+
+### The program copy of console_run_3 (upper half of the page)
+- **Upheld, by input alone from power-on in cm.** Keep the words "in a research build": S-16 itself says that runs in this changed core are no L4 proof. At VI 5021 one DMA writes 2,120 bytes to 0x207398, source 0x1080. All bytes equal the live program memory at that moment, ROM 0xE7740 and RAM 0x32C740. In 0x207000-0x207CFF nothing outside the copy changed in that frame. The side writes at 0x6B18 and 0x5B6318 are there too.
+- **Phases (played to VI 5300, not to the end): 11 of 12** give the same copy and the flags 2021fff0. Phase 366 misses: list end 0x1D4E18, no write, still in VCUtM at VI 5300. This is the S-16 list, where nine phases lie close together. The even grid of S-15-17-review (9 of 15) is the better measure.
+- **Pixel sources upheld:** all five places (the command word is the fifth) hold the stated values in the picture, and the whole data memory equals the picture row (0 of 4,096 bytes differ).
+- **"No register from before the wipe is used" is not exact.** The reads of source and length go through `$24`, set to 0x360 at the start of the task (program 0x080). It is a constant and was intact, so the result does not change. List end and long read do depend on older registers.
+- **17 offsets: upheld** against the real program memory (17 of 492, same list). `imem_check.py` used ROM bytes above 0x1EA0, where the chip really holds live variables. The five offsets there fit anyway in this play, but they are not constant data.
+- The rule behind the 17 is too strict, as the track says.
+
+### Can a console do it?
+A public source says yes for the basic operation. Accu64 tests 393 and 1106 (`docs/rsp.md`, `docs/qualification/rsp-dma.md`, github.com/rcombs/Accu64) let the running RSP queue a 2 KiB write from IMEM to RDRAM. Both are reported as passed on an NTSC console, 1106 on two cold boots. n64brew (RSP Interface page) documents bit 12 as the IMEM bank. Not covered: source bytes that include the loop being executed, and this exact task. Read through a page summary, not run by us.
+
+### Track COPY
+- **Force test upheld and wider (L2):** own plays, 3 movements (console_run_3, direct_run_30, direct_run_12), console_run_3 also at phases 30 and 733. Select and alive 200 VI later:
+
+| Start, bytes | Condition | Select and alive |
+|---|---|---|
+| 0x32D588, 8 | debug not 0 | 29 of 29 |
+| 0x32D588, 8 | debug 0 | 0 of 21, alive |
+| 0x32D580, 16 | reset 0, debug not 0 (**new, not tested by the track**) | 20 of 20 |
+| 0x32D580, 16 | reset not 0 | 0 of 24 |
+| 0x32D578, 24 | reset 0, debug not 0, sound byte 0 / not 0 | 26 of 26 / 27 of 27 |
+| 0x32D578, 24 | reset not 0 | 0 of 55 |
+| 0x32D568, 40 | any | 0 of 22 |
+
+- **Pixel model upheld:** my own version gives the same copies for 1,500 pictures (16,515 copies, 0 different) and for all checkable plays of cs and rf (207 by now). These are only 33 different pairs of picture and list end.
+- **Totals upheld:** 8,180,652 copies, 23,073 over the debug byte, smallest 1,312 bytes, none at 0x32D578, 580 or 588.
+- **Colour limit upheld** for lines 167-199 of all 21,465 kept `fast` pictures: no pair for 0xD580 or 0xD588. With whole pictures such pairs exist, so the limit holds only for these lines and stored pictures.
+- **Screening count upheld:** 33,006 cases, 0 endings, 0 selects. 5,720 stops rest on the sample of 400, not 6,072 (the others were run again in later lists).
+- **"Only SAVEBUFF and RESAMPLE write to pixel-chosen addresses" is wrong.** The track's own `runs/pc/hand.json` lists other entries (0x4A0, 0xB10, 0xB54, 0xBA0, 0xC1C, 0xC24 ...) whose address is the same in all 6 sound states. They are rare, 6 to 30 rows each against 6,288. The script also drops entries without one common offset.
+- Save flags: the two plays exist in the logs. Their played picture is 88c8ba59; 2e1627e4 is the wanted one.
+
+### Not checked
+The screening itself (recounted only, not repeated in cm), the RESAMPLE plays of track sr, copies with a data memory source, 8 MB, a second core, a console. No stereo control of my own.

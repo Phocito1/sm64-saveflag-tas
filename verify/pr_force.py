@@ -47,7 +47,7 @@ def play(case):
         if not lv or lv[-1][1] != m.s16(LV): lv.append((m.vi, m.s16(LV)))
         if sel and m.vi >= sel + 200: break
     return dict(own=[(hex(a), *z) for a, *z in q["own"]], done=q["done"], d=q["d"] and q["d"][:40].hex(), select=sel, alive=m.vi - since < 20, vi=m.vi, levels=lv[:5], debug=m.u8(DB), audio=m.u8(AU))
-m.load(st); im = m.rsp_mem()[1]; at = lambda t, s, a: im[(s + a - t) & 0xFFF]
+m.load(st); rom = (ROOT / "roms/baserom.us.z64").read_bytes(); im = bytes(0x80) + rom[0xE7740:0xE7740 + 0xE20] + m.rdram(0x32D560, 0x160); at = lambda t, s, a: im[(s + a - t) & 0xFFF]
 K = collections.defaultdict(list)
 for s in range(0x80, 0xE80, 8):
     t = 0x32D588; K["588 dbg+" if at(t, s, 0x32D58C) else "588 dbg0"].append((t, s, 8))
@@ -65,3 +65,4 @@ for k, w in jobs:
     r = play(w); c[k, ("select" if r["select"] else "-"), "alive" if r["alive"] else "stops"] += 1
     f.write(json.dumps(dict(movie=mv, phase=phase, how=how, kind=k, w=w, **r)) + "\n"); f.flush(); print(round(time.time() - t0), k, w, r["select"], r["alive"], r["levels"], r["own"], flush=True)
 print("RESULT", mv, phase, how, der, {" ".join(k): v for k, v in sorted(c.items())}, flush=True)
+

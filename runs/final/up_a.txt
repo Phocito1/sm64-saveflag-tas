@@ -1,0 +1,8 @@
+frame    201  0:03.36  level 1 file select or title
+frame    797  0:13.32  level 16 castle grounds
+frame   4201  1:10.22  level 18 Vanish Cap Under the Moat
+frame   5009  1:23.73  stage select byte is now F3
+frame   5227  1:27.37  level 26 (stage select menu, on the way to stage 25)
+frame   5231  1:27.44  level 25 The End
+frame   5231  1:27.44  last input
+frame   5400  1:30.26  stopped
