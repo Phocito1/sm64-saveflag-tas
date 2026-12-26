@@ -1,0 +1,17 @@
+# Keep the sound instead of throwing it away. HOST is the text of scripts/ares_headless/host.cpp.
+set(OLD "while(stream->pending()) stream->read(samples);")
+set(NEW "while(stream->pending()) { u32 n = stream->read(samples); for(u32 c : {0u, n > 1 ? 1u : 0u}) sound.push_back((s16)std::clamp(samples[c] * 32767.0, -32768.0, 32767.0)); }")
+string(FIND "${HOST}" "${OLD}" AT)
+if(AT EQUAL -1)
+  message(FATAL_ERROR "host.cpp changed, audio hook not found")
+endif()
+string(REPLACE "${OLD}" "${NEW}" HOST "${HOST}")
+string(REPLACE "std::vector<u32> image;" "std::vector<u32> image;\n  std::vector<s16> sound;" HOST "${HOST}")
+# N64_UPSCALE=2, 4 or 8 renders a sharper picture for the video. The game still reads the normal picture from its own memory.
+set(OLD "  if(!N::load(root, ")
+string(FIND "${HOST}" "${OLD}" AT)
+if(AT EQUAL -1)
+  message(FATAL_ERROR "host.cpp changed, upscale hook not found")
+endif()
+string(REPLACE "${OLD}" "  if(const char* s = getenv(\"N64_UPSCALE\")) N::vulkan.internalUpscale = N::vulkan.outputUpscale = atoi(s);\n${OLD}" HOST "${HOST}")
+string(APPEND HOST "\nAPI u32 n64_sound(s16* out, u32 max) { u32 n = std::min<u32>(host.sound.size(), max); std::copy_n(host.sound.begin(), n, out); host.sound.clear(); return n / 2; }\n")

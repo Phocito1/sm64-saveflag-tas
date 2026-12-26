@@ -1,0 +1,15 @@
+vi 0 poll 0 timer 0 level 0.0 act 00000000 flags 00000000 start runs/final/v3_stereo_input.json polls 5257 last input 5254 sound mode 0
+vi 1 poll 0 timer 0 level 0.0 act 00000000 flags 00000000 level
+vi 1 poll 0 timer 0 level 0.0 act 00000000 flags 00000000 save flags changed
+vi 14 poll 0 timer 0 level 1.4 act 44804000 flags 00000000 level
+vi 48 poll 0 timer 0 level 1.0 act 00000000 flags 00000000 level
+vi 58 poll 0 timer 0 level 1.0 act 00000000 flags ffffffff save flags changed
+vi 115 poll 0 timer 0 level 1.0 act 00000000 flags 00000000 save flags changed
+vi 188 poll 1 timer 1 level 1.0 act 00000000 flags 00000000 STALL of 187 video frames ended
+vi 197 poll 3 timer 3 level 1.1 act 00000000 flags 00000000 level
+vi 489 poll 97 timer 97 level 1.1 act 00000000 flags 00000000 STALL of 97 video frames ended
+vi 804 poll 229 timer 229 level 16.1 act 00000000 flags 00000000 level
+vi 4209 poll 1918 timer 1918 level 18.1 act 00001300 flags 00000000 level
+vi 5171 poll 2391 timer 2391 level 16.1 act 010208b0 flags 00000000 level
+vi 10926 poll 5254 timer 5254 level 16.1 act 300024d1 flags 00000000 LAST INPUT
+vi 12734 poll 6158 timer 6158 level 16.1 act 380022c0 flags 00000000 END credits None sound mode 0 still for 0

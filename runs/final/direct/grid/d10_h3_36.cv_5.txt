@@ -1,0 +1,20 @@
+vi 0 poll 0 level 0 act 00000000 hp 0000 stars 0 flags 00000000 start runs/final/direct/cand/d10_h3_36.json input sha1 2be00f97755c29a12f8b7fcdb239b6b19a9b3475 lib n64headless_cv sha256 1a7024654eac46dc rec 0 exp 0 knobs 4:243 last 2410
+vi 1 poll 0 level 0 act 00000000 hp 0000 stars 0 flags 00000000 level -> 0
+vi 1 poll 0 level 0 act 00000000 hp 0000 stars 0 flags 00000000 flags -> 00000000
+vi 1 poll 0 level 0 act 00000000 hp 0000 stars 0 flags 00000000 menu -> 0
+vi 1 poll 0 level 0 act 00000000 hp 0000 stars 0 flags 00000000 star -> False
+vi 1 poll 0 level 0 act 00000000 hp 0000 stars 0 flags 00000000 credits -> 00000000
+vi 14 poll 0 level 1 act 44804000 hp 0821 stars 30848 flags 00000000 level -> 1
+vi 58 poll 0 level 1 act 00000000 hp 0000 stars 0 flags ffffffff flags -> ffffffff
+vi 115 poll 0 level 1 act 00000000 hp 0000 stars 0 flags 00000000 flags -> 00000000
+vi 796 poll 223 level 16 act 00000000 hp 0880 stars 0 flags 00000000 level -> 16
+vi 4200 poll 1912 level 18 act 00001300 hp 0880 stars 0 flags 00000000 level -> 18
+vi 5010 poll 2309 level 18 act 010208b0 hp 0880 stars 0 flags 8037e20c flags -> 8037e20c
+vi 5017 poll 2309 level 32823 act 010208b0 hp 0880 stars 0 flags 8037e20c level -> 32823
+vi 5017 poll 2309 level 32823 act 010208b0 hp 0880 stars 0 flags 8037e20c credits -> 8037e20c
+vi 5137 poll 2309 level 32823 act 00000000 hp 0000 stars 57868 flags 8037e20c sound mode 0
+vi 5137 poll 2309 level 32823 act 00000000 hp 0000 stars 57868 flags 8037e20c VI line length write [(28048511, 3093), (28050898, 3093), (28834582, 3093), (29621119, 3093)] (Count since power-on, value)
+vi 5137 poll 2309 level 32823 act 00000000 hp 0000 stars 57868 flags 8037e20c AI_DACRATE [(29824222, 1520), (148740756, 1520), (382228534, 1520), (462147141, 1520)] (Count since power-on, value)
+vi 5137 poll 2309 level 32823 act 00000000 hp 0000 stars 57868 flags 8037e20c AI_BITRATE [(29824248, 15), (148740782, 15), (382228559, 15), (462147167, 15)] (Count since power-on, value)
+vi 5137 poll 2309 level 32823 act 00000000 hp 0000 stars 57868 flags 8037e20c AI_LENGTH stores 4924, from idle 21; CPU accesses to unmapped RCP space 0 []
+vi 5137 poll 2309 level 32823 act 00000000 hp 0000 stars 57868 flags 8037e20c END after credits

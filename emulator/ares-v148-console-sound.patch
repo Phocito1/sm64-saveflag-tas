@@ -1,0 +1,561 @@
+--- a/ares/n64/ai/ai.cpp
++++ b/ares/n64/ai/ai.cpp
+@@ -24,11 +24,107 @@
+   node.reset();
+ }
+ 
++//cm: one divider tick is half a video clock. Remainders carry over, so no drift.
++auto AI::cmClocks(u64 ticks) -> s64 {
++  u64 num = (u64)system.frequency() * ticks + cm.carry, den = 2ull * system.videoFrequency();
++  cm.carry = num % den;
++  return num / den;
++}
++
++//the countdown starts when DACRATE and BITRATE have both been written (Accu64 AWO1) and then runs for ever (ART1, AFD1)
++auto AI::cmStart() -> void {
++  if(cm.running || !io.dacRate || !io.bitRate) return;
++  cm.running = 1;
++  cm.parity = 0;
++  cm.carry = 0;
++  s64 now = (s64)cpu.clock - Thread::clock;
++  cm.toWrap = now + 3 * 4 + headless.aiPhase * 4 + cmClocks((io.dacRate + 2) & ~1u);
++}
++
++//descriptors without bytes left leave the queue, the next one raises MI.AI
++auto AI::cmRetire() -> void {
++  while(io.dmaCount && io.dmaLength[0] == 0) {
++    if(--io.dmaCount) {
++      io.dmaAddress[0]  = io.dmaAddress[1];
++      io.dmaLength[0]   = io.dmaLength[1];
++      io.dmaOriginPc[0] = io.dmaOriginPc[1];
++      mi.raise(MI::IRQ::AI);
++    }
++  }
++}
++
++//one 8-byte beat (two stereo frames) goes into the two-beat buffer; AI_LENGTH counts bytes not fetched yet
++auto AI::cmFetch() -> void {
++  if(!io.dmaCount || !io.dmaLength[0] || !io.dmaEnable || cm.held > 2) return;
++  for(u32 n : range(2)) {
++    (void)n;
++    io.dmaAddress[0].bit(13,23) += io.dmaAddressCarry;
++    cm.ring[(cm.get + cm.held++) & 7] = rdram.ram.read<Word>(io.dmaAddress[0], RBusDevice::AI_DMA);
++    io.dmaAddress[0].bit(0,12) += 4;
++    io.dmaAddressCarry = io.dmaAddress[0].bit(0,12) == 0;
++  }
++  io.dmaLength[0] -= 8;
++  cmRetire();
++}
++
++auto AI::cmEdge() -> void {
++  if(cm.held) {
++    u32 data = cm.ring[cm.get++ & 7];
++    cm.held--;
++    dac.left  = (s16)(data >> 16) / 32768.0;
++    dac.right = (s16)(data >>  0) / 32768.0;
++  } else {
++    dac.left  *= dac.decayFactor;
++    dac.right *= dac.decayFactor;
++    if(fabs(dac.left)  < 1e-7) dac.left  = 0.0;
++    if(fabs(dac.right) < 1e-7) dac.right = 0.0;
++  }
++  stream->frame(dac.left, dac.right);
++  if(cm.toFetch < 0) cmFetch();
++}
++
++auto AI::cmMain() -> void {
++  while(Thread::clock < 0) {
++    if(!cm.running) {  //silence before the first programming
++      cm.carry -= Thread::clock;
++      step(-Thread::clock);
++      while(cm.carry >= dac.period) { cm.carry -= dac.period; stream->frame(0.0, 0.0); }
++      continue;
++    }
++    s64 n = min(-Thread::clock, cm.toWrap);
++    if(cm.toEdge >= 0) n = min(n, cm.toEdge);
++    if(cm.toFetch >= 0) n = min(n, cm.toFetch);
++    step(n);
++    cm.toWrap -= n;
++    if(cm.toEdge >= 0) cm.toEdge -= n;
++    if(cm.toFetch >= 0) cm.toFetch -= n;
++    if(cm.toFetch == 0) {
++      cm.toFetch = -1;
++      cmFetch();
++      if(io.dmaCount && io.dmaEnable && cm.held <= 2) cm.toFetch = 14 * 4;
++    }
++    if(cm.toEdge == 0) { cm.toEdge = -1; cmEdge(); }
++    if(cm.toWrap == 0) {
++      u32 period = (io.dacRate + 2) & ~1u;
++      cm.toWrap = cmClocks(period);
++      cm.parity ^= 1;
++      //64 * (BITRATE + 1) ticks after every second wrap (the moment STATUS bit 19 changes), plus 20 Count until AI_LENGTH shows it
++      if(cm.parity) cm.toEdge = (s64)((u64)system.frequency() * min(64u * (io.bitRate + 1), period) / (2ull * system.videoFrequency())) + 20 * 4;
++    }
++  }
++}
++
+ auto AI::main() -> void {
++  if(headless.aiSync & 32) return cmMain();
+   while(Thread::clock < 0) {
+     sample();
+     stream->frame(dac.left, dac.right);
+-    step(dac.period);
++    if(headless.aiSync & 8) {
++      // CPU clocks per frame = system clock * divider / video clock, remainder carried over
++      u64 num = (u64)system.frequency() * (((u32)io.dacRate + 2) & ~1u) + headless.aiCarry, den = system.videoFrequency();
++      headless.aiCarry = num % den;
++      step(num / den);
++    } else step(dac.period);
+   }
+ }
+ 
+@@ -76,6 +172,8 @@
+   dac.frequency = 44100;
+   dac.precision = 16;
+   dac.period = system.frequency() / dac.frequency;
++  cm = {};
++  cm.toEdge = cm.toFetch = -1;
+   updateDecay();
+ }
+ 
+--- a/ares/n64/ai/ai.hpp
++++ b/ares/n64/ai/ai.hpp
+@@ -44,6 +44,22 @@
+     n4  bitRate;
+   } io;
+ 
++  //cm: beat-level model, all times in CPU clocks (4 per Count)
++  struct CM {
++    s64 toWrap;   // clocks to the next countdown wrap (two wraps per stereo frame)
++    s64 toEdge;   // clocks to the next frame edge, -1 = none pending
++    s64 toFetch;  // clocks to an opening fetch, -1 = none pending
++    u64 carry;
++    u32 running, parity, held, get;
++    u32 ring[8];
++  } cm;
++  auto cmMain() -> void;
++  auto cmFetch() -> void;
++  auto cmRetire() -> void;
++  auto cmEdge() -> void;
++  auto cmClocks(u64 ticks) -> s64;
++  auto cmStart() -> void;
++
+   struct DAC {
+     u32 frequency;
+     u32 precision;
+--- a/ares/n64/ai/io.cpp
++++ b/ares/n64/ai/io.cpp
+@@ -4,7 +4,12 @@
+ 
+   if(address != 3) {
+     //AI_LENGTH (mirrored)
+-    data.bit(0,17) = io.dmaLength[0];
++    if(headless.aiSync & 32) data.bit(0,17) = io.dmaCount ? (u32)io.dmaLength[0] : 0;
++    else if(headless.aiSync & 1) { s64 back = (s64)cpu.clock - Thread::clock; u32 n = back > 0 ? (back - 1) / dac.period + 1 : 0; data.bit(0,17) = io.dmaLength[0] > n * 4 ? io.dmaLength[0] - n * 4 : 0; }
++    else data.bit(0,17) = io.dmaLength[0];
++    if(headless.aiSync & 2) data = (u32)data & ~7u;
++    if(headless.aiSync & 4) data = ((u32)data + 7) & ~7u;
++    headless.log(5, headless.total + cpu.clock, (u32)data, (u32)io.dmaCount, 0);
+   }
+ 
+   if(address == 3) {
+@@ -15,6 +20,13 @@
+     data.bit(25) = io.dmaEnable;
+     data.bit(30) = io.dmaCount > 0;
+     data.bit(31) = io.dmaCount > 1;
++    if((headless.aiSync & 32) && cm.running) {
++      //low 16 bits: countdown. bit 19: changes once per wrap, 64 bit clocks and 4 ticks after it (Accu64 AIS2)
++      s32 period = (io.dacRate + 2) & ~1u;
++      s32 left = min<s64>(period - 1, (u64)max<s64>(0, cm.toWrap - ((s64)cpu.clock - Thread::clock)) * 2 * system.videoFrequency() / system.frequency());
++      data.bit(0,15) = left;
++      data.bit(19) = (left >= period - 64 * (s32)(io.bitRate + 1) - 4) ^ cm.parity;
++    }
+     cpu.forceSynchronize();
+   }
+ 
+@@ -36,17 +48,30 @@
+   if(address == 1) {
+     //AI_LENGTH
+     n18 length = data.bit(0,17) & ~7;
+-    if(io.dmaCount < 2) {
++    headless.log(4, headless.total + cpu.clock, (u32)io.dmaAddress[(u32)io.dmaCount & 1], (u32)length, (u32)io.dmaCount);
++    if((headless.aiSync & 32) && io.dmaCount < 2) {
++      bool idle = io.dmaCount == 0;
++      if(idle) mi.raise(MI::IRQ::AI);
++      io.dmaLength[io.dmaCount] = length;
++      io.dmaOriginPc[io.dmaCount] = cpu.ipu.pc;
++      io.dmaCount++;
++      cmRetire();
++      //LEN-8 is first seen 8 to 29 Count after the store, LEN-16 26 to 42 (AOC1, no CPU load; up to 61 and 73 near a line start)
++      if(io.dmaCount && idle && cm.held <= 2 && cm.toFetch < 0) cm.toFetch = (s64)cpu.clock - Thread::clock + 20 * 4;
++    } else if(io.dmaCount < 2) {
+       if(io.dmaCount == 0) mi.raise(MI::IRQ::AI);
++      bool idle = io.dmaCount == 0;
+       io.dmaLength[io.dmaCount] = length;
+       io.dmaOriginPc[io.dmaCount] = cpu.ipu.pc;
+       io.dmaCount++;
++      if((headless.aiSync & 16) && idle && io.dmaEnable) for(u32 n : range(4)) { (void)n; if(io.dmaCount && io.dmaLength[0] > 4) sample(); }
+     }
+   }
+ 
+   if(address == 2) {
+     //AI_CONTROL
+     io.dmaEnable = data.bit(0);
++    if((headless.aiSync & 32) && io.dmaEnable && io.dmaCount && cm.held <= 2 && cm.toFetch < 0) cm.toFetch = (s64)cpu.clock - Thread::clock + 20 * 4;
+   }
+ 
+   if(address == 3) {
+@@ -64,12 +89,14 @@
+       stream->setFrequency(dac.frequency);
+       updateDecay();
+     }
++    if(headless.aiSync & 32) cmStart();
+   }
+ 
+   if(address == 5) {
+     //AI_BITRATE
+     io.bitRate = data.bit(0,3);
+     dac.precision = io.bitRate + 1;
++    if(headless.aiSync & 32) cmStart();
+   }
+ 
+   debugger.io(Write, address, data);
+--- a/ares/n64/ai/serialization.cpp
++++ b/ares/n64/ai/serialization.cpp
+@@ -20,6 +20,10 @@
+   s(dac.right);
+   s(dac.decayFactor);
+ 
++  s(cm.toWrap); s(cm.toEdge); s(cm.toFetch); s(cm.carry);
++  s(cm.running); s(cm.parity); s(cm.held); s(cm.get);
++  for(auto& w : cm.ring) s(w);
++
+   if(s.reading() && stream->frequency() != dac.frequency) {
+     stream->setFrequency(dac.frequency);
+     updateDecay();
+--- a/ares/n64/cartridge/isviewer.cpp
++++ b/ares/n64/cartridge/isviewer.cpp
+@@ -9,6 +9,7 @@
+ }
+ 
+ auto Cartridge::ISViewer::messageChar(char c) -> void {
++  headless.isv.push_back(c);
+   if(!tracer->enabled()) return;
+   tracer->notify(c);
+ }
+--- a/ares/n64/controller/gamepad/gamepad.cpp
++++ b/ares/n64/controller/gamepad/gamepad.cpp
+@@ -352,6 +352,7 @@
+ }
+ 
+ auto Gamepad::read() -> n32 {
++  if(true) return headless.poll();
+   platform->input(x);
+   platform->input(y);
+   platform->input(up);
+--- a/ares/n64/cpu/cpu.cpp
++++ b/ares/n64/cpu/cpu.cpp
+@@ -69,6 +69,7 @@
+   auto clocks = Thread::clock;
+   Thread::clock = 0;
+   jitClockTarget = 0;
++  headless.total += clocks;
+ 
+    vi.clock -= clocks;
+    ai.clock -= clocks;
+@@ -154,7 +155,7 @@
+         if(timerDelta < 0) timerDelta = 0;
+         s64 queueDelta = queue.timeToNextEvent();
+         if(queueDelta < 0) queueDelta = 0;
+-        s64 capBudget = min<s64>(Accuracy::CPU::JitInterleaving, min(timerDelta, queueDelta));
++        s64 capBudget = min<s64>(headless.interleave, min(timerDelta, queueDelta));
+         jitClockTarget = Thread::clock + capBudget;
+       }
+       block->execute(*this);
+@@ -173,6 +174,7 @@
+ }
+ 
+ auto CPU::instructionPrologue(u64 address, u32 instruction) -> void {
++  if(headless.cpuHook) headless.cpuCheck(address);
+   debugger.instruction(address, instruction);
+ }
+ 
+--- a/ares/n64/memory/bus.hpp
++++ b/ares/n64/memory/bus.hpp
+@@ -110,7 +110,7 @@
+ }
+ 
+ inline auto Bus::freezeUnmapped(u32 address) -> void {
+-  debug(unusual, "[Bus::freezeUnmapped] CPU frozen because of access to RCP unmapped area: 0x", hex(address, 8L), " (PC: ", hex(cpu.ipu.pc, 8L), ")");
++  debug(unusual, "[Bus::freezeUnmapped] CPU frozen because of access to RCP unmapped area: 0x", hex(address, 8L), " (PC: ", hex(cpu.ipu.pc, 8L), ")"); return;
+   if(system.homebrewMode && cpu.emuxState.excMask.bit(3)) {
+     cpu.emuxException(3);
+     cpu.exception.emux();
+--- a/ares/n64/n64.hpp
++++ b/ares/n64/n64.hpp
+@@ -124,6 +124,7 @@
+     NUM_RBUS_DEVICES,
+   };
+ 
++  #include <hooks.hpp>
+   #include <n64/accuracy.hpp>
+   #include <n64/memory/memory.hpp>
+   #include <n64/system/system.hpp>
+--- a/ares/n64/pi/io.cpp
++++ b/ares/n64/pi/io.cpp
+@@ -116,7 +116,8 @@
+     io.writeLength = n24(data);
+     io.dmaBusy = 1;
+     io.originPc = cpu.ipu.pc;
+-    cpu.queueInsert(Queue::PI_DMA_Write, dmaDuration(false));
++    headless.log(3, headless.total + cpu.clock, io.pbusAddress, io.dramAddress, io.writeLength);
++    cpu.queueInsert(Queue::PI_DMA_Write, dmaDuration(false) + headless.piExtra);
+     dmaWrite();
+   }
+ 
+--- a/ares/n64/rdp/io.cpp
++++ b/ares/n64/rdp/io.cpp
+@@ -28,7 +28,7 @@
+     data.bit( 3) = command.startGclk;
+     data.bit( 4) = command.tmemBusy > 0;
+     data.bit( 5) = command.pipeBusy > 0;
+-    data.bit( 6) = command.bufferBusy > 0;
++    data.bit( 6) = command.bufferBusy > 0 && !(headless.dpIdle && command.current >= command.end);
+     data.bit( 7) = command.ready;
+     data.bit( 8) = 0;  //DMA busy
+     data.bit( 9) = command.endValid;
+--- a/ares/n64/rdp/render.cpp
++++ b/ares/n64/rdp/render.cpp
+@@ -190,6 +190,14 @@
+   };
+ 
+   while(command.current < command.end) {
++    u64 word = fetch();
++    if(headless.rdpSkip) { headless.rdpSkip--; continue; }
++    u32 code = word >> 56 & 0x3f;
++    if(code >= 0x08 && code <= 0x0f) headless.rdpSkip = 3 + (code & 4 ? 8 : 0) + (code & 2 ? 8 : 0) + (code & 1 ? 2 : 0);
++    if(code == 0x24 || code == 0x25) headless.rdpSkip = 1;
++    if(code == 0x29) syncFull();
++  }
++  while(false) {
+     u64 op = fetch();
+     auto opCode = op >> 56 & 0x3f;
+ 
+--- a/ares/n64/rsp/decoder.cpp
++++ b/ares/n64/rsp/decoder.cpp
+@@ -35,6 +35,20 @@
+ #define MayHalt   info.flags |= OpInfo::MayHalt
+ #define EndBlock  info.flags |= OpInfo::EndBlock
+ 
++//cm: words outside COP0 selector 4 that a console treats as a move to an SP register. Measured (Accu64 210, 211, 216, 217, 219-224):
++//COP1 selectors 4, 5, 12, 13 and COP0 selector 5, all with rd 0 or 16. Other rd values are a guess.
++static auto cmMoves(u32 w) -> bool {
++  if(!(headless.rspx & 3)) return false;
++  u32 major = w >> 26, rs = w >> 21 & 31, rd = w >> 11 & 31;
++  bool form = major == 0x11 ? (rs == 4 || rs == 5 || rs == 12 || rs == 13) : major == 0x10 && rs == 5;
++  return form && ((headless.rspx & 2) || rd == 0 || rd == 16);
++}
++
++static auto cmWord(u32 w) -> void {
++  if(!headless.wordLog || headless.words.size() >= 4000000) return;
++  headless.words.push_back({headless.rspTasks, (u32)rsp.ipu.pc, w, rsp.ipu.r[w >> 16 & 31].u32});
++}
++
+ auto RSP::decoderEXECUTE(u32 instruction) const -> OpInfo {
+   switch(instruction >> 26) {
+   jp(0x00, SPECIAL);
+@@ -54,7 +68,7 @@
+   op(0x0e, XORI, RDefB(RT), RUse(RS));
+   op(0x0f, LUI, RDefB(RT));
+   jp(0x10, SCC);
+-  op(0x11, INVALID);  //COP1
++  case 0x11: { OpInfo info = {}; if(cmMoves(instruction)) { RUse(RT); Load; Store; if(RD == 4) MayHalt; } return info; }  //COP1
+   jp(0x12, VU);
+   op(0x13, INVALID);  //COP3
+   op(0x14, INVALID);  //BEQL
+@@ -79,12 +93,12 @@
+   op(0x27, LWU, RDef(RT), RUse(RS), Load, UsesDmem);
+   op(0x28, SB, RUse(RT), RUse(RS), Store, UsesDmem);
+   op(0x29, SH, RUse(RT), RUse(RS), Store, UsesDmem);
+-  op(0x2a, INVALID);  //SWL
++  case 0x2a: { OpInfo info = {}; if(headless.rspx & 1) { RUse(RT); RUse(RS); Store; UsesDmem; } return info; }  //SWL
+   op(0x2b, SW, RUse(RT), RUse(RS), Store, UsesDmem);
+-  op(0x2c, INVALID);  //SDL
+-  op(0x2d, INVALID);  //SDR
+-  op(0x2e, INVALID);  //SWR
+-  op(0x2f, INVALID);  //CACHE
++  case 0x2c: { OpInfo info = {}; if(headless.rspx & 1) { RUse(RT); RUse(RS); Store; UsesDmem; } return info; }  //SDL
++  case 0x2d: { OpInfo info = {}; if(headless.rspx & 1) { RUse(RT); RUse(RS); Store; UsesDmem; } return info; }  //SDR
++  case 0x2e: { OpInfo info = {}; if(headless.rspx & 1) { RUse(RT); RUse(RS); Store; UsesDmem; } return info; }  //SWR
++  case 0x2f: { OpInfo info = {}; if(headless.rspx & 1) { RUse(RT); RUse(RS); Store; UsesDmem; } return info; }  //CACHE
+   op(0x30, INVALID);  //LL
+   op(0x31, INVALID);  //LWC1
+   jp(0x32, LWC2);
+@@ -220,7 +234,7 @@
+   op(0x02, INVALID);  //CFC0
+   op(0x03, INVALID);
+   op(0x04, MTC0, RUse(RT), Load, Store, ((RD & 8) == 0 && (RD & 7) == 4) ? (MayHalt) : 0);
+-  op(0x05, INVALID);  //DMTC0
++  case 0x05: { OpInfo info = {}; if(cmMoves(instruction)) { RUse(RT); Load; Store; if(RD == 4) MayHalt; } return info; }  //DMTC0
+   op(0x06, INVALID);  //CTC0
+   op(0x07, INVALID);
+   op(0x08, INVALID);  //BC0
+--- a/ares/n64/rsp/dma.cpp
++++ b/ares/n64/rsp/dma.cpp
+@@ -1,5 +1,5 @@
+ auto RSP::dmaQueue(u32 clocks, Thread& thread) -> void {
+-  dma.clock = (Thread::clock - thread.clock) - clocks;
++  dma.clock = (Thread::clock - thread.clock) - clocks - headless.spExtra;
+ }
+ 
+ auto RSP::dmaStep(u32 clocks) -> void {
+@@ -17,6 +17,10 @@
+     dma.current = dma.pending;
+     dma.busy    = dma.full;
+     dma.full    = {0,0};
++    if(headless.dmaLog) headless.dma.push_back({(u32)dma.busy.write, (u32)dma.current.dramAddress,
++      (u32)dma.current.pbusAddress | (u32)dma.current.pbusRegion << 12, (u32)dma.current.length,
++      (u32)dma.current.count, (u32)dma.current.skip,
++      dma.current.originCpu ? (u32)dma.current.originPc : (u32)ipu.pc, headless.rspTasks});
+     dmaQueue((dma.current.length+8) / 8 * 3, thread);
+   }
+ }
+--- a/ares/n64/rsp/interpreter.cpp
++++ b/ares/n64/rsp/interpreter.cpp
+@@ -65,7 +65,7 @@
+   op(0x0e, XORI, RT, RS, IMMu16);
+   op(0x0f, LUI, RT, IMMu16);
+   jp(0x10, SCC);
+-  op(0x11, INVALID);  //COP1
++  case 0x11: cmWord(OP); if(cmMoves(OP)) return MTC0(RT, RDn); return;  //COP1
+   jp(0x12, VU);
+   op(0x13, INVALID);  //COP3
+   op(0x14, INVALID);  //BEQL
+@@ -90,12 +90,12 @@
+   op(0x27, LWU, RT, RS, IMMi16);
+   op(0x28, SB, RT, RS, IMMi16);
+   op(0x29, SH, RT, RS, IMMi16);
+-  op(0x2a, INVALID);  //SWL
++  case 0x2a: cmWord(OP); if(headless.rspx & 1) return SW(RT, RS, IMMi16); return;  //SWL, console: SW
+   op(0x2b, SW, RT, RS, IMMi16);
+-  op(0x2c, INVALID);  //SDL
+-  op(0x2d, INVALID);  //SDR
+-  op(0x2e, INVALID);  //SWR
+-  op(0x2f, INVALID);  //CACHE
++  case 0x2c: cmWord(OP); if(headless.rspx & 1) return SB(RT, RS, IMMi16); return;  //SDL, console: SB
++  case 0x2d: cmWord(OP); if(headless.rspx & 1) return SH(RT, RS, IMMi16); return;  //SDR, console: SH
++  case 0x2e: cmWord(OP); if(headless.rspx & 1) return SW(RT, RS, IMMi16); return;  //SWR, console: SW
++  case 0x2f: cmWord(OP); if(headless.rspx & 1) return SW(RT, RS, IMMi16); return;  //CACHE, console: SW
+   op(0x30, INVALID);  //LL
+   op(0x31, INVALID);  //LWC1
+   jp(0x32, LWC2);
+@@ -228,7 +228,7 @@
+   op(0x02, INVALID);  //CFC0
+   op(0x03, INVALID);
+   op(0x04, MTC0, RT, RDn);
+-  op(0x05, INVALID);  //DMTC0
++  case 0x05: cmWord(OP); if(cmMoves(OP)) return MTC0(RT, RDn); return;  //DMTC0
+   op(0x06, INVALID);  //CTC0
+   op(0x07, INVALID);
+   op(0x08, INVALID);  //BC0
+@@ -392,6 +392,7 @@
+ }
+ 
+ auto RSP::INVALID() -> void {
++  cmWord(OP);
+ }
+ 
+ #undef SA
+--- a/ares/n64/rsp/interpreter-ipu.cpp
++++ b/ares/n64/rsp/interpreter-ipu.cpp
+@@ -54,7 +54,10 @@
+ auto RSP::BREAK() -> void {
+   status.halted = 1;
+   status.broken = 1;
+-  if(status.interruptOnBreak) mi.raise(MI::IRQ::SP);
++  headless.log(2, headless.total + Thread::clock, headless.rspTasks, 0, 0);
++  bool irq = status.interruptOnBreak;
++  if((headless.rspx & 4) && headless.iobSeq + 1 == headless.rspSeq && u12(headless.iobPc + 4) == ipu.pc) irq = headless.iobOld;
++  if(irq) mi.raise(MI::IRQ::SP);
+ }
+ 
+ auto RSP::J(u32 imm) -> void {
+--- a/ares/n64/rsp/interpreter-scc.cpp
++++ b/ares/n64/rsp/interpreter-scc.cpp
+@@ -6,6 +6,7 @@
+ }
+ 
+ auto RSP::MTC0(cr32& rt, u8 rd) -> void {
++  if((rd & 15) == 4) { headless.iobSeq = headless.rspSeq; headless.iobPc = ipu.pc; headless.iobOld = status.interruptOnBreak; }
+   if((rd & 8) == 0) Nintendo64::rsp.ioWrite  ((rd & 7) << 2, rt.u32, *this);
+   if((rd & 8) != 0) Nintendo64::rdp.writeWord((rd & 7) << 2, rt.u32, *this);
+ }
+--- a/ares/n64/rsp/io.cpp
++++ b/ares/n64/rsp/io.cpp
+@@ -119,7 +119,7 @@
+ 
+   if(address == 4) {
+     //SP_STATUS
+-    if(data.bit( 0) && !data.bit( 1)) status.halted = 0;
++    if(data.bit( 0) && !data.bit( 1)) { if(status.halted) { headless.rspTasks++; headless.log(1, headless.total + cpu.clock, headless.rspTasks, dmem.read<Word>(0xfc0), dmem.read<Word>(0xff0)); } status.halted = 0; }
+     if(data.bit( 1) && !data.bit( 0)) status.halted = 1;
+     if(data.bit( 2)) status.broken = 0;
+     if(data.bit( 3) && !data.bit( 4)) mi.lower(MI::IRQ::SP);
+--- a/ares/n64/rsp/rsp.cpp
++++ b/ares/n64/rsp/rsp.cpp
+@@ -83,6 +83,8 @@
+ }
+ 
+ auto RSP::instructionPrologue(u32 instruction) -> void {
++  if(headless.onRsp) headless.onRsp(ipu.pc, instruction);
++  headless.rspSeq++;
+   pipeline.address = ipu.pc;
+   pipeline.instruction = instruction;
+   debugger.instruction();
+--- a/ares/n64/si/io.cpp
++++ b/ares/n64/si/io.cpp
+@@ -127,6 +127,6 @@
+ }
+ 
+ auto SI::writeForceFinish() -> void {
+-  io.ioBusy = 0;
++  io.ioBusy = 0; io.dmaBusy = 0; io.pchState = 0; io.dmaState = 0;
+   queue.remove(Queue::SI_BUS_Write);
+ }
+--- a/ares/n64/system/system.cpp
++++ b/ares/n64/system/system.cpp
+@@ -80,7 +80,9 @@
+ 
+ auto System::run() -> void {
+   if(_vulkanNeedsLoad) {
++    #if defined(VULKAN)
+     vulkan.load(node);
++    #endif
+     _vulkanNeedsLoad = false;
+   }
+   cpu.main();
+--- a/ares/n64/vulkan/vulkan.cpp
++++ b/ares/n64/vulkan/vulkan.cpp
+@@ -215,6 +215,12 @@
+   }
+ }
+ 
++auto Vulkan::robReset() -> void {
++  if(!implementation) return;
++  implementation->crash_error = nullptr;
++  implementation->queueSize = implementation->queueOffset = 0;
++}
++
+ auto Vulkan::crashed() -> const char* {
+   if(implementation) return implementation->crash_error;
+   return nullptr;
+--- a/ares/n64/vulkan/vulkan.hpp
++++ b/ares/n64/vulkan/vulkan.hpp
+@@ -14,6 +14,7 @@
+   auto unmapScanoutRead() -> void;
+   auto endScanout() -> void;
+   auto crashed() -> const char*;
++  auto robReset() -> void;
+ 
+   struct Implementation;
+   Implementation* implementation = nullptr;

@@ -1,0 +1,35 @@
+vi 0 poll 0 timer 0 level 0.0 act 00000000 flags 00000000 start runs/ext_review/us1key_plain.json polls 7598 last input 7598 sound mode 0
+vi 1 poll 0 timer 0 level 0.0 act 00000000 flags 00000000 level
+vi 1 poll 0 timer 0 level 0.0 act 00000000 flags 00000000 save flags changed
+vi 14 poll 0 timer 0 level 1.4 act 44804000 flags 00000000 level
+vi 48 poll 0 timer 0 level 1.0 act 00000000 flags 00000000 level
+vi 58 poll 0 timer 0 level 1.0 act 00000000 flags ffffffff save flags changed
+vi 115 poll 0 timer 0 level 1.0 act 00000000 flags 00000000 save flags changed
+vi 188 poll 1 timer 1 level 1.0 act 00000000 flags 00000000 STALL of 187 video frames ended
+vi 197 poll 3 timer 3 level 1.1 act 00000000 flags 00000000 level
+vi 489 poll 97 timer 97 level 1.1 act 00000000 flags 00000000 STALL of 97 video frames ended
+vi 680 poll 170 timer 170 level 16.1 act 00000000 flags 00000000 level
+vi 4084 poll 1859 timer 1859 level 18.1 act 00001300 flags 00000000 level
+vi 4926 poll 2272 timer 2272 level 16.1 act 300022c2 flags 00000000 level
+vi 5352 poll 2471 timer 2471 level 6.1 act 00001321 flags 00000000 level
+vi 5365 poll 2471 timer 2471 level 6.3 act 00001321 flags 00000000 level
+vi 6572 poll 3068 timer 3068 level 19.3 act 00001300 flags 00000000 level
+vi 6581 poll 3068 timer 3068 level 19.1 act 00001300 flags 00000000 level
+vi 7670 poll 3599 timer 3599 level 33.1 act 00001300 flags 00000000 level
+vi 9584 poll 4543 timer 4543 level 33.1 act 00001302 flags 00000021 save flags changed
+vi 9810 poll 4656 timer 4656 level 6.1 act 00001302 flags 00000021 level
+vi 9823 poll 4656 timer 4656 level 6.3 act 00001302 flags 00000021 level
+vi 10422 poll 4949 timer 4949 level 23.3 act 00001300 flags 00000021 level
+vi 10428 poll 4949 timer 4949 level 23.2 act 00001300 flags 00000021 level
+vi 10537 poll 4993 timer 4993 level 23.1 act 00001300 flags 00000021 level
+vi 10775 poll 5106 timer 5106 level 6.1 act 380022c0 flags 00000021 level
+vi 11200 poll 5303 timer 5303 level 6.1 act 04000440 flags 00000081 save flags changed
+vi 11278 poll 5342 timer 5342 level 6.2 act 00001320 flags 00000081 level
+vi 11923 poll 5661 timer 5661 level 21.2 act 00001300 flags 00000081 level
+vi 11936 poll 5661 timer 5661 level 21.1 act 00001300 flags 00000081 level
+vi 13633 poll 6501 timer 6501 level 34.1 act 00001300 flags 00000081 level
+vi 15852 poll 7598 timer 7598 level 34.1 act 008008a9 flags 00000081 LAST INPUT
+vi 15858 poll 7601 timer 7601 level 34.1 act 00001909 flags 00000081 GRAND STAR
+vi 17340 poll 8342 timer 8342 level 34.1 act 00001909 flags 00000081 CREDITS
+vi 17346 poll 8345 timer 8345 level 16.1 act 00001909 flags 00000081 level
+vi 17741 poll 8530 timer 8530 level 16.1 act 00001918 flags 00000081 END credits 17340 sound mode 0 still for 0

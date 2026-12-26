@@ -1,0 +1,22 @@
+vi 0 poll 0 level 0 act 00000000 flags 00000000 dbg 00 start runs/saveflag_run_rf_3.json ii8 last input poll 5249
+vi 1 poll 0 level 0 act 00000000 flags 00000000 dbg 00 level -> 0
+vi 1 poll 0 level 0 act 00000000 flags 00000000 dbg 00 flags -> 0
+vi 1 poll 0 level 0 act 00000000 flags 00000000 dbg 00 dbg -> 0
+vi 1 poll 0 level 0 act 00000000 flags 00000000 dbg 00 star -> False
+vi 1 poll 0 level 0 act 00000000 flags 00000000 dbg 00 credits -> False
+vi 14 poll 0 level 1 act 44804000 flags 00000000 dbg 00 level -> 1
+vi 58 poll 0 level 1 act 00000000 flags ffffffff dbg 00 flags -> 4294967295
+vi 115 poll 0 level 1 act 00000000 flags 00000000 dbg 00 flags -> 0
+vi 795 poll 223 level 16 act 00000000 flags 00000000 dbg 00 level -> 16
+vi 4199 poll 1912 level 18 act 00001300 flags 00000000 dbg 00 level -> 18
+vi 5001 poll 2305 level 18 act 010208b0 flags 75cca6e4 dbg 00 flags -> 1976346340
+vi 5163 poll 2386 level 16 act 010208b0 flags 75cca6e4 dbg 00 level -> 16
+vi 5990 poll 2785 level 6 act 00001321 flags 75cca6e4 dbg 00 level -> 6
+vi 7081 poll 3312 level 21 act 00001300 flags 75cca6e4 dbg 00 level -> 21
+vi 8791 poll 4152 level 34 act 00001300 flags 75cca6e4 dbg 00 level -> 34
+vi 11010 poll 5249 level 34 act 008008a9 flags 75cca6e4 dbg 00 LAST INPUT
+vi 11016 poll 5252 level 34 act 00001909 flags 75cca6e4 dbg 00 star -> True
+vi 12498 poll 5993 level 34 act 00001909 flags 75cca6e4 dbg 00 credits -> True
+vi 12504 poll 5996 level 16 act 00001909 flags 75cca6e4 dbg 00 level -> 16
+vi 12519 poll 5996 level 16 act 00001918 flags 75cca6e4 dbg 00 star -> False
+vi 12899 poll 6181 level 16 act 00001918 flags 75cca6e4 dbg 00 END

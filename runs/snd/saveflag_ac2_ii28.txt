@@ -1,0 +1,22 @@
+vi 0 poll 0 level 0 act 00000000 flags 00000000 dbg 00 start C:\data\N64\runs\library\saveflag_ac2.json ii 28 last input poll 5547
+vi 1 poll 0 level 0 act 00000000 flags 00000000 dbg 00 level -> 0
+vi 1 poll 0 level 0 act 00000000 flags 00000000 dbg 00 flags -> 0
+vi 1 poll 0 level 0 act 00000000 flags 00000000 dbg 00 dbg -> 0
+vi 1 poll 0 level 0 act 00000000 flags 00000000 dbg 00 star -> False
+vi 1 poll 0 level 0 act 00000000 flags 00000000 dbg 00 credits -> False
+vi 14 poll 0 level 1 act 44804000 flags 00000000 dbg 00 level -> 1
+vi 58 poll 0 level 1 act 00000000 flags ffffffff dbg 00 flags -> 4294967295
+vi 115 poll 0 level 1 act 00000000 flags 00000000 dbg 00 flags -> 0
+vi 809 poll 229 level 16 act 00000000 flags 00000000 dbg 00 level -> 16
+vi 4213 poll 1918 level 18 act 00001300 flags 00000000 dbg 00 level -> 18
+vi 5015 poll 2311 level 18 act 010208b0 flags 4a17278e dbg 00 flags -> 1243031438
+vi 5177 poll 2392 level 16 act 010208b0 flags 4a17278e dbg 00 level -> 16
+vi 6004 poll 2791 level 6 act 00001321 flags 4a17278e dbg 00 level -> 6
+vi 7679 poll 3610 level 21 act 00001300 flags 4a17278e dbg 00 level -> 21
+vi 9389 poll 4450 level 34 act 00001300 flags 4a17278e dbg 00 level -> 34
+vi 11608 poll 5547 level 34 act 008008a9 flags 4a17278e dbg 00 LAST INPUT
+vi 11614 poll 5550 level 34 act 00001909 flags 4a17278e dbg 00 star -> True
+vi 13096 poll 6291 level 34 act 00001909 flags 4a17278e dbg 00 credits -> True
+vi 13102 poll 6294 level 16 act 00001909 flags 4a17278e dbg 00 level -> 16
+vi 13117 poll 6294 level 16 act 00001918 flags 4a17278e dbg 00 star -> False
+vi 13497 poll 6479 level 16 act 00001918 flags 4a17278e dbg 00 END

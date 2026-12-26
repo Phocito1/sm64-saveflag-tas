@@ -1,0 +1,25 @@
+vi 0 poll 0 timer 0 level 0.0 act 00000000 flags 00000000 start runs/ext_review/hit2_full.json polls 5956 last input 5953 sound mode 0
+vi 1 poll 0 timer 0 level 0.0 act 00000000 flags 00000000 level
+vi 1 poll 0 timer 0 level 0.0 act 00000000 flags 00000000 save flags changed
+vi 14 poll 0 timer 0 level 1.4 act 44804000 flags 00000000 level
+vi 48 poll 0 timer 0 level 1.0 act 00000000 flags 00000000 level
+vi 58 poll 0 timer 0 level 1.0 act 00000000 flags ffffffff save flags changed
+vi 115 poll 0 timer 0 level 1.0 act 00000000 flags 00000000 save flags changed
+vi 188 poll 1 timer 1 level 1.0 act 00000000 flags 00000000 STALL of 187 video frames ended
+vi 197 poll 3 timer 3 level 1.1 act 00000000 flags 00000000 level
+vi 489 poll 97 timer 97 level 1.1 act 00000000 flags 00000000 STALL of 97 video frames ended
+vi 804 poll 229 timer 229 level 16.1 act 00000000 flags 00000000 level
+vi 4209 poll 1918 timer 1918 level 18.1 act 00001300 flags 00000000 level
+vi 5011 poll 2311 timer 2311 level 18.1 act 010208b0 flags 80deb6b2 save flags changed
+vi 9195 poll 2314 timer 2314 level 18.1 act 010208b0 flags 80deb6b2 STALL of 4180 video frames ended
+vi 9349 poll 2391 timer 2391 level 16.1 act 010208b0 flags 80deb6b2 level
+vi 11518 poll 3461 timer 3461 level 6.1 act 00001321 flags 80deb6b2 level
+vi 12021 poll 3697 timer 3697 level 6.2 act 00001320 flags 80deb6b2 level
+vi 12666 poll 4016 timer 4016 level 21.2 act 00001300 flags 80deb6b2 level
+vi 12679 poll 4016 timer 4016 level 21.1 act 00001300 flags 80deb6b2 level
+vi 14376 poll 4856 timer 4856 level 34.1 act 00001300 flags 80deb6b2 level
+vi 16595 poll 5953 timer 5953 level 34.1 act 008008a9 flags 80deb6b2 LAST INPUT
+vi 16601 poll 5956 timer 5956 level 34.1 act 00001909 flags 80deb6b2 GRAND STAR
+vi 18083 poll 6697 timer 6697 level 34.1 act 00001909 flags 80deb6b2 CREDITS
+vi 18089 poll 6700 timer 6700 level 16.1 act 00001909 flags 80deb6b2 level
+vi 18484 poll 6885 timer 6885 level 16.1 act 00001918 flags 80deb6b2 END credits 18083 sound mode 1 still for 0

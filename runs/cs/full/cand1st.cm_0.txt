@@ -1,0 +1,14 @@
+vi 0 poll 0 level 0 act 00000000 flags 00000000 dbg 00 start runs/cs/cand1_stereo.json cm phase 0  last input poll 5541
+vi 1 poll 0 level 0 act 00000000 flags 00000000 dbg 00 level -> 0
+vi 1 poll 0 level 0 act 00000000 flags 00000000 dbg 00 flags -> 00000000
+vi 1 poll 0 level 0 act 00000000 flags 00000000 dbg 00 dbg -> 0
+vi 1 poll 0 level 0 act 00000000 flags 00000000 dbg 00 star -> False
+vi 1 poll 0 level 0 act 00000000 flags 00000000 dbg 00 credits -> False
+vi 14 poll 0 level 1 act 44804000 flags 00000000 dbg 00 level -> 1
+vi 58 poll 0 level 1 act 00000000 flags ffffffff dbg 00 flags -> ffffffff
+vi 115 poll 0 level 1 act 00000000 flags 00000000 dbg 00 flags -> 00000000
+vi 797 poll 223 level 16 act 00000000 flags 00000000 dbg 00 level -> 16
+vi 4201 poll 1912 level 18 act 00001300 flags 00000000 dbg 00 level -> 18
+vi 5165 poll 2386 level 16 act 010208b0 flags 00000000 dbg 00 level -> 16
+vi 11504 poll 5541 level 16 act 300024d1 flags 00000000 dbg 00 LAST INPUT
+vi 14005 poll 6786 level 16 act 20001306 flags 00000000 dbg 00 END

@@ -1,0 +1,22 @@
+vi 0 poll 0 level 0 act 00000000 flags 00000000 dbg 00 start runs/cs/cand1.json cm phase 30  last input poll 5541
+vi 1 poll 0 level 0 act 00000000 flags 00000000 dbg 00 level -> 0
+vi 1 poll 0 level 0 act 00000000 flags 00000000 dbg 00 flags -> 00000000
+vi 1 poll 0 level 0 act 00000000 flags 00000000 dbg 00 dbg -> 0
+vi 1 poll 0 level 0 act 00000000 flags 00000000 dbg 00 star -> False
+vi 1 poll 0 level 0 act 00000000 flags 00000000 dbg 00 credits -> False
+vi 14 poll 0 level 1 act 44804000 flags 00000000 dbg 00 level -> 1
+vi 58 poll 0 level 1 act 00000000 flags ffffffff dbg 00 flags -> ffffffff
+vi 115 poll 0 level 1 act 00000000 flags 00000000 dbg 00 flags -> 00000000
+vi 797 poll 223 level 16 act 00000000 flags 00000000 dbg 00 level -> 16
+vi 4201 poll 1912 level 18 act 00001300 flags 00000000 dbg 00 level -> 18
+vi 5003 poll 2305 level 18 act 010208b0 flags 4a17278e dbg 00 flags -> 4a17278e
+vi 5165 poll 2386 level 16 act 010208b0 flags 4a17278e dbg 00 level -> 16
+vi 5992 poll 2785 level 6 act 00001321 flags 4a17278e dbg 00 level -> 6
+vi 7667 poll 3604 level 21 act 00001300 flags 4a17278e dbg 00 level -> 21
+vi 9377 poll 4444 level 34 act 00001300 flags 4a17278e dbg 00 level -> 34
+vi 11596 poll 5541 level 34 act 008008a9 flags 4a17278e dbg 00 LAST INPUT
+vi 11602 poll 5544 level 34 act 00001909 flags 4a17278e dbg 00 star -> True
+vi 13084 poll 6285 level 34 act 00001909 flags 4a17278e dbg 00 credits -> True
+vi 13090 poll 6288 level 16 act 00001909 flags 4a17278e dbg 00 level -> 16
+vi 13105 poll 6288 level 16 act 00001918 flags 4a17278e dbg 00 star -> False
+vi 13485 poll 6473 level 16 act 00001918 flags 4a17278e dbg 00 END

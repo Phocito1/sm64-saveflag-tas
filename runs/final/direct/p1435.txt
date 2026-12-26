@@ -1,0 +1,17 @@
+movie sha1 ec9db967adc0e0b323c8642597ef1b751098a194 phase 1435 last poll 2410
+vi 1 poll 0 level 0 debug 00000000 flags 00000000 audio 00000000 timer 0
+vi 14 poll 0 level 1 debug 00000000 flags 00000000 audio 01000000 timer 0
+vi 58 poll 0 level 1 debug 00000000 flags ffffffff audio 01000000 timer 0
+vi 115 poll 0 level 1 debug 00000000 flags 00000000 audio 01000000 timer 0
+vi 797 poll 223 level 16 debug 00000000 flags 00000000 audio 01000000 timer 223
+vi 4201 poll 1912 level 18 debug 00000000 flags 00000000 audio 01000000 timer 1912
+vi 5009 poll 2308 level 18 debug f3248f75 flags 00000000 audio 01000000 timer 2308
+vi 5227 poll 2408 level 26 debug f3248f75 flags 00000000 audio 01000000 timer 2408
+vi 5231 poll 2410 level 25 debug f3248f75 flags 00000000 audio 01000000 timer 2410
+vi 5231 poll 2410 last input
+vi 5500 timer 2539
+vi 6000 timer 2789
+vi 6500 timer 3039
+vi 7000 timer 3289
+vi 7500 timer 3539
+end vi 7500 poll 3539 timer 3539

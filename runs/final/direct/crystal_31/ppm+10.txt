@@ -1,0 +1,21 @@
+vi 0 poll 0 level 0 act 00000000 hp 0000 stars 0 flags 00000000 start runs/direct_run_31.json input sha1 f25c264701809fa85c0b3172751434f0b1d2278d lib n64headless_cv sha256 1a7024654eac46dc rec 0 exp 0 knobs 4:487 last 2426
+vi 1 poll 0 level 0 act 00000000 hp 0000 stars 0 flags 00000000 level -> 0
+vi 1 poll 0 level 0 act 00000000 hp 0000 stars 0 flags 00000000 flags -> 00000000
+vi 1 poll 0 level 0 act 00000000 hp 0000 stars 0 flags 00000000 menu -> 0
+vi 1 poll 0 level 0 act 00000000 hp 0000 stars 0 flags 00000000 star -> False
+vi 1 poll 0 level 0 act 00000000 hp 0000 stars 0 flags 00000000 credits -> 00000000
+vi 14 poll 0 level 1 act 44804000 hp 0821 stars 30848 flags 00000000 level -> 1
+vi 58 poll 0 level 1 act 00000000 hp 0000 stars 0 flags ffffffff flags -> ffffffff
+vi 115 poll 0 level 1 act 00000000 hp 0000 stars 0 flags 00000000 flags -> 00000000
+vi 797 poll 223 level 16 act 00000000 hp 0880 stars 0 flags 00000000 level -> 16
+vi 4201 poll 1912 level 18 act 00001300 hp 0880 stars 0 flags 00000000 level -> 18
+vi 5045 poll 2326 level 18 act 010208b0 hp 0880 stars 0 flags 00000000 menu -> 201
+vi 5259 poll 2424 level 26 act 010208b0 hp 0880 stars 0 flags 00000000 level -> 26
+vi 5263 poll 2426 level 25 act 010208b0 hp 0880 stars 0 flags 00000000 level -> 25
+vi 5263 poll 2426 level 25 act 010208b0 hp 0880 stars 0 flags 00000000 LAST INPUT
+vi 5800 poll 2689 level 25 act 00000000 hp 0880 stars 0 flags 00000000 sound mode 1
+vi 5800 poll 2689 level 25 act 00000000 hp 0880 stars 0 flags 00000000 VI line length write [(28048511, 3093), (28050898, 3093), (28834440, 3093), (29620931, 3093)] (Count since power-on, value)
+vi 5800 poll 2689 level 25 act 00000000 hp 0880 stars 0 flags 00000000 AI_DACRATE [(29824222, 1520), (148740012, 1520), (382226618, 1520), (462928338, 1520)] (Count since power-on, value)
+vi 5800 poll 2689 level 25 act 00000000 hp 0880 stars 0 flags 00000000 AI_BITRATE [(29824248, 15), (148740037, 15), (382226644, 15), (462928363, 15)] (Count since power-on, value)
+vi 5800 poll 2689 level 25 act 00000000 hp 0880 stars 0 flags 00000000 AI_LENGTH stores 5706, from idle 25; CPU accesses to unmapped RCP space 0 []
+vi 5800 poll 2689 level 25 act 00000000 hp 0880 stars 0 flags 00000000 END stop

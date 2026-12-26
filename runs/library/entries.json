@@ -1,0 +1,238 @@
+[
+ {
+  "id": "console_run_3",
+  "source": "runs/console_run_3.json",
+  "grade": "A",
+  "last_input_vi": 11030,
+  "ending": "door skip, Bowser in the Sky, Bowser 3, credits",
+  "works": "cm at 9 of 15 evenly spread phases, to the credits at 0, 733, 1099 and 8 more near 0; skeptic's own sound unit: 8 of 11 crystal offsets, 8 MB",
+  "fails": "cm at 60, 100, 200, 300, 366, 550, 650 and with a small cartridge delay (1:1); crystal offsets -20, +5, +20 ppm; con12, con28, ii, ii8, normal ares. BizHawk not tested",
+  "review": "main session 5 of 5 with its own player. Skeptic: upheld in the changed research core (research/reviews/S-15-17-review.md). Stereo control clean",
+  "proof": [
+   "runs/final/cm/console_run_3.0a.txt",
+   "runs/final/cm/console_run_3.0b.txt",
+   "runs/final/cm/console_run_3.30a.txt",
+   "runs/final/cm/console_run_3.1435a.txt",
+   "runs/final/cm/console_run_3.733a.txt",
+   "runs/final/cm/console_run_3_stereo.0a.txt"
+  ],
+  "research": "S-17"
+ },
+ {
+  "id": "console_run_4",
+  "source": "runs/console_run_4.json",
+  "grade": "A",
+  "last_input_vi": 11030,
+  "ending": "door skip, Bowser in the Sky, Bowser 3, credits",
+  "works": "partner of console_run_3: credits at cm 60 and with the small cartridge delay; hits at 30, 200, 550, 1099 and in ii8",
+  "fails": "cm at 100, 366, 733; con12, con28, ii",
+  "review": "Skeptic: upheld in the changed research core (research/reviews/S-15-17-review.md)",
+  "proof": [
+   "runs/cs/full/fast2p.cm_60.txt",
+   "runs/cs/full/fast2p.cm_0_11.txt"
+  ],
+  "research": "S-17"
+ },
+ {
+  "id": "console_run_5",
+  "source": "runs/console_run_5.json",
+  "grade": "A",
+  "last_input_vi": 11030,
+  "ending": "door skip, Bowser in the Sky, Bowser 3, credits",
+  "works": "partner of console_run_3: credits at cm 366 and in con12; hits at 0, 30, 100, 733, 1099",
+  "fails": "cm at 1435; with the small cartridge delay; con28",
+  "review": "Skeptic: upheld in the changed research core (research/reviews/S-15-17-review.md)",
+  "proof": [
+   "runs/cs/full/fast2q.cm_366.txt",
+   "runs/cs/full/fast2q.con12.txt"
+  ],
+  "research": "S-17"
+ },
+ {
+  "id": "console_run_2",
+  "source": "runs/console_run_2.json",
+  "grade": "B",
+  "last_input_vi": 11048,
+  "ending": "door skip, Bowser in the Sky, Bowser 3, credits",
+  "works": "cm 0 and 1099 to the credits; hits at 15 and 30. Older form of console_run_3",
+  "fails": "two small timing changes (1:1, 2:1). Few settings tested",
+  "review": "pending",
+  "proof": [
+   "runs/cs/full/fast1.cm_0.txt",
+   "runs/cs/full/fast1.cm_1099.txt"
+  ],
+  "research": "S-17"
+ },
+ {
+  "id": "console_run_1",
+  "source": "runs/console_run_1.json",
+  "grade": "A",
+  "last_input_vi": 11596,
+  "ending": "door skip, Bowser in the Sky, Bowser 3, credits",
+  "works": "cm 0, 30, 366, 733, 1099, cmg, con12, con28, ii8 to the credits; hits at 15 and 1450",
+  "fails": "cm at 1435, 100, 200; ii; two of five small timing changes. BizHawk not tested",
+  "review": "Skeptic: upheld in the changed research core (research/reviews/S-15-17-review.md)",
+  "proof": [
+   "runs/cs/full/cand1.cm_0.txt",
+   "runs/cs/full/cand1.cm_30.txt",
+   "runs/cs/full/cand1.cm_366.txt",
+   "runs/cs/full/cand1.con28_0.txt",
+   "runs/cs/full/cand1st.cm_0.txt"
+  ],
+  "research": "S-17"
+ },
+ {
+  "id": "saveflag_rf3",
+  "source": "runs/saveflag_run_rf_3.json",
+  "grade": "B",
+  "last_input_vi": 11010,
+  "ending": "door skip, Bowser in the Sky, Bowser 3, credits",
+  "works": "ii8 only (sound rounded down, which Accu64's console measurements contradict), also there with p=1 and s=1",
+  "fails": "con12 and con28 (console-measured sound): freezes at the glitch. rr, ri, ir, ii. BizHawk not tested",
+  "review": "upheld for ii8 only; reviewer: fails when lengths are rounded up",
+  "proof": [
+   "runs/final/rf3_mine.txt",
+   "runs/rf/po/saveflag_run_rf_3.ii8.json",
+   "runs/rf/po/saveflag_run_rf_3.ii8_p1.json",
+   "runs/rf/po/saveflag_run_rf_3.ii8_s1.json",
+   "runs/snd/saveflag_rf3_ii12.txt",
+   "runs/snd/saveflag_rf3_ii28.txt"
+  ],
+  "research": "S-12"
+ },
+ {
+  "id": "saveflag_rf4",
+  "source": "runs/saveflag_run_rf_4.json",
+  "grade": "B",
+  "last_input_vi": 11594,
+  "ending": "door skip, Bowser in the Sky, Bowser 3, credits",
+  "works": "con12 (11596), ii8, ii, ir, rr",
+  "fails": "cm at its centre and 5 of 9 phases near it (works at 4), 366, 733, 1099, con28, ri",
+  "review": "upheld, 2 of 2 in four settings and with lengths rounded up",
+  "proof": [
+   "runs/final/rf4_mine_rr.txt",
+   "runs/rf/po/saveflag_run_rf_4.ii8.json",
+   "runs/rf/po/saveflag_run_rf_4.ii.json",
+   "runs/rf/po/saveflag_run_rf_4.rr.json",
+   "runs/snd/saveflag_rf4_ii12.txt",
+   "runs/snd/saveflag_rf4_ii28.txt"
+  ],
+  "research": "S-12"
+ },
+ {
+  "id": "saveflag_ac2",
+  "source": "runs/final/saveflag_run_ac2_checked.json",
+  "grade": "B",
+  "last_input_vi": 11608,
+  "ending": "door skip, Bowser in the Sky, Bowser 3, credits",
+  "works": "con28 (11608), rr, ri, ir, ii",
+  "fails": "cm at all 9 phases near the centre and 1099 (works at 366 and 733), con12, ii8, BizHawk",
+  "review": "upheld, 8 of 8 in the old settings. con28 not reviewed",
+  "proof": [
+   "runs/final/ac2_mine.txt",
+   "runs/snd/saveflag_ac2_ii28.txt",
+   "runs/snd/saveflag_ac2_ii12.txt"
+  ],
+  "research": "S-09"
+ },
+ {
+  "id": "stagesel_direct_1",
+  "source": "runs/stagesel_direct_1.json",
+  "grade": "C",
+  "last_input_vi": 5190,
+  "ending": "hidden stage select, straight to The End. No Bowser",
+  "works": "rr, also with exact sound lengths there",
+  "fails": "con12, con28, ri, ir, ii, ii8",
+  "review": "upheld for rr only",
+  "proof": [
+   "runs/final/ssd1_mine.txt",
+   "runs/final/ssd1_end_plus300.png",
+   "runs/ss/direct1.stereo.json",
+   "runs/snd/stagesel_direct_1_ii12.txt",
+   "runs/snd/stagesel_direct_1_ii28.txt"
+  ],
+  "research": "S-11"
+ },
+ {
+  "id": "stagesel_run_1",
+  "source": "runs/stagesel_run_1.json",
+  "grade": "C",
+  "last_input_vi": 7453,
+  "ending": "hidden stage select, Bowser 3, Grand Star, then back to the menu. Does not reach The End",
+  "works": "rr, also with exact sound lengths there",
+  "fails": "ri, ir, ii, ii8",
+  "review": "upheld for rr only",
+  "proof": [
+   "runs/final/ss1_mine.txt",
+   "runs/ss/run1.ri.json",
+   "runs/ss/run1.ii.json",
+   "runs/ss/run1.ii8.json"
+  ],
+  "research": "S-11"
+ },
+ {
+  "id": "stagesel_run_1_theend",
+  "source": "runs/stagesel_run_1_theend.json",
+  "grade": "C",
+  "last_input_vi": 8995,
+  "ending": "hidden stage select, Bowser 3, menu again, The End",
+  "works": "rr, also with exact sound lengths there",
+  "fails": "same glitch input as stagesel_run_1",
+  "review": "upheld for rr only",
+  "proof": [
+   "runs/final/ss1e_mine.txt",
+   "runs/final/ss1e_end_plus300.png",
+   "runs/ss/theend1.stereo.json"
+  ],
+  "research": "S-11"
+ },
+ {
+  "id": "saveflag_v3",
+  "source": "runs/final/saveflag_run_v3_checked.json",
+  "grade": "C",
+  "last_input_vi": 11018,
+  "ending": "door skip, Bowser in the Sky, Bowser 3, credits",
+  "works": "rr",
+  "fails": "rr with exact sound lengths, interpreters, BizHawk",
+  "review": "upheld for rr only",
+  "proof": [
+   "runs/final/v3_mine.txt",
+   "runs/final/v3_stereo.txt"
+  ],
+  "research": "S-04"
+ },
+ {
+  "id": "direct_run_10",
+  "source": "runs/direct_run_10.json",
+  "grade": "A",
+  "last_input_vi": 5231,
+  "ending": "hidden stage select, straight to The End. No Bowser, no credits. Debug text is drawn over the picture",
+  "works": "cm at 10 of 15 evenly spread phases (search agent); skeptic's own sound unit: 7 of 11 crystal offsets, 8 MB: works, reaches The End (main session)",
+  "fails": "cm at 60, 100, 300, 366, 650 (stops) and 450 (no write); crystal offset -30, -20, +5 and +20. Normal ares sound timing misses (one play). BizHawk not tested",
+  "review": "main session 3 of 3 (cm 0, 30, 1435) with its own player. Stereo control clean. Skeptic pending",
+  "proof": [
+   "runs/final/direct/p0.txt",
+   "runs/final/direct/p30.txt",
+   "runs/final/direct/p1435.txt",
+   "runs/final/direct/stereo.txt",
+   "runs/final/direct/p0.png"
+  ],
+  "research": "S-18"
+ },
+ {
+  "id": "direct_run_12",
+  "source": "runs/direct_run_12.json",
+  "grade": "A",
+  "last_input_vi": 5231,
+  "ending": "hidden stage select, straight to The End. No Bowser, no credits. Debug text is drawn over the picture",
+  "works": "partner of direct_run_10 (other menu presses): cm at 11 of 15 evenly spread phases; skeptic's own sound unit: 6 of 11 crystal offsets. Together with direct_run_10: 14 of 15 and 8 of 11",
+  "fails": "cm at 650, 733, 1200 and 1300; crystal offsets -30, -15, -5, +5 and +20. BizHawk not tested",
+  "review": "main session's grid test only (verify/mine_grid.py)",
+  "proof": [
+   "runs/final/direct/grid/d10_h3_36.cm_0.txt",
+   "runs/final/direct/grid/d10_h3_36.cm_366.txt",
+   "runs/final/direct/grid/d10_h3_36.cv_0.txt"
+  ],
+  "research": "S-18"
+ }
+]

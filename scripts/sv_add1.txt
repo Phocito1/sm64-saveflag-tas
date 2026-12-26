@@ -1,0 +1,12 @@
+
+// All writes of derailed tasks that start in lo..hi, with the first handler address the picture gives. out: 18 words: state, picture, list end, address, length, count, skip, sp, entry pc, 8 data words, number of the write
+API int sv_ev(const int* ids, int n, const u8* fbs, int m, const u32* Es, int ne, u32 most, u32 limit, u32 lo, u32 hi, u32* out, int max, int threads, u64* tally) {
+  std::atomic<int> next{0}, hits{0}; std::atomic<u64> ev{0};
+  auto job = [&] { Work w; w.ram = ram0; Base c; u64 e = 0;
+    for(int q; (q = next++) < n * m; ) { int j = q / n, i = q % n; memcpy(w.ram.data() + FB, fbs + size_t(j) * FN, FN); Base& b = *B[ids[i]]; memcpy(w.ram.data() + HA, b.heap.data(), HN);
+      for(int x = 0; x < ne; x++) { setE(w, b, c, Es[x], most); u32 R = Es[x] + 0x1fd808; const u8* r = w.ram.data() + R; u32 op = Rsp::rd32(r) >> 23 & 0xfe, en = (r[0xc90 + op] << 8 | r[0xc91 + op]) & 0xffc;
+        int why = one(w, c, limit); e++; if(why != S_HALT) { int k = 0; for(auto& z : w.g.log) if(z.write && !heap(z.dram)) { if(z.dram >= lo && z.dram < hi) { int h = hits++; if(h < max) { u32* o = out + 18 * h; o[0] = ids[i], o[1] = j, o[2] = Es[x], o[3] = z.dram, o[4] = z.length + 8, o[5] = z.count, o[6] = z.skip, o[7] = z.sp, o[8] = en; for(int y = 0; y < 8; y++) o[9 + y] = Rsp::rd32(z.data + 4 * y); o[17] = k; } } k++; } }
+        w.g.rollback(); } }
+    ev += e; };
+  std::vector<std::thread> t; for(int i = 0; i < threads; i++) t.emplace_back(job); for(auto& x : t) x.join(); tally[0] = ev; return hits;
+}

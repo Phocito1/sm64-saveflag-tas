@@ -1,0 +1,17 @@
+vi 0 poll 0 level 0 act 00000000 hp 0000 stars 0 flags 00000000 start runs/final/direct/cand/d10_h3_36.json input sha1 2be00f97755c29a12f8b7fcdb239b6b19a9b3475 lib n64headless_cm sha256 0d3e8efc315bb84d rec 0 exp 0 knobs 3:32,5:5,4:366 last 2410
+vi 1 poll 0 level 0 act 00000000 hp 0000 stars 0 flags 00000000 level -> 0
+vi 1 poll 0 level 0 act 00000000 hp 0000 stars 0 flags 00000000 flags -> 00000000
+vi 1 poll 0 level 0 act 00000000 hp 0000 stars 0 flags 00000000 menu -> 0
+vi 1 poll 0 level 0 act 00000000 hp 0000 stars 0 flags 00000000 star -> False
+vi 1 poll 0 level 0 act 00000000 hp 0000 stars 0 flags 00000000 credits -> 00000000
+vi 14 poll 0 level 1 act 44804000 hp 0821 stars 30848 flags 00000000 level -> 1
+vi 58 poll 0 level 1 act 00000000 hp 0000 stars 0 flags ffffffff flags -> ffffffff
+vi 115 poll 0 level 1 act 00000000 hp 0000 stars 0 flags 00000000 flags -> 00000000
+vi 797 poll 223 level 16 act 00000000 hp 0880 stars 0 flags 00000000 level -> 16
+vi 4201 poll 1912 level 18 act 00001300 hp 0880 stars 0 flags 00000000 level -> 18
+vi 5009 poll 2308 level 18 act 010208b0 hp 0880 stars 0 flags 00000000 menu -> 243
+vi 5227 poll 2408 level 26 act 010208b0 hp 0880 stars 0 flags 00000000 level -> 26
+vi 5231 poll 2410 level 25 act 010208b0 hp 0880 stars 0 flags 00000000 level -> 25
+vi 5231 poll 2410 level 25 act 010208b0 hp 0880 stars 0 flags 00000000 LAST INPUT
+vi 5800 poll 2689 level 25 act 00000000 hp 0880 stars 0 flags 00000000 sound mode 1
+vi 5800 poll 2689 level 25 act 00000000 hp 0880 stars 0 flags 00000000 END stop

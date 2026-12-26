@@ -1,0 +1,4 @@
+frame    201  0:03.36  level 1 file select or title
+frame    796  0:13.31  level 16 castle grounds
+frame   4200  1:10.20  level 18 Vanish Cap Under the Moat
+frame   5400  1:30.26  stopped

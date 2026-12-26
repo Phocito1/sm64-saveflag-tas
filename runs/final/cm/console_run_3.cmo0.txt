@@ -1,0 +1,19 @@
+movie sha1 d078ce5b364af044215a9b2ab0d4d7c32b911333 dll sha256 c13eb3ea5b272bc4 phase 0 last poll 5258
+vi 1 poll 0 level 0 flags 00000000 grandstar False credits False stars 0
+vi 14 poll 0 level 1 flags 00000000 grandstar False credits False stars 30848
+vi 48 poll 0 level 1 flags 00000000 grandstar False credits False stars 0
+vi 58 poll 0 level 1 flags ffffffff grandstar False credits False stars 0
+vi 115 poll 0 level 1 flags 00000000 grandstar False credits False stars 0
+vi 797 poll 223 level 16 flags 00000000 grandstar False credits False stars 0
+vi 4201 poll 1912 level 18 flags 00000000 grandstar False credits False stars 0
+vi 5021 poll 2314 level 18 flags 2021fff0 grandstar False credits False stars 0
+vi 5183 poll 2395 level 16 flags 2021fff0 grandstar False credits False stars 0
+vi 6010 poll 2794 level 6 flags 2021fff0 grandstar False credits False stars 0
+vi 7101 poll 3321 level 21 flags 2021fff0 grandstar False credits False stars 0
+vi 8811 poll 4161 level 34 flags 2021fff0 grandstar False credits False stars 0
+vi 11030 poll 5258 last input
+vi 11036 poll 5261 level 34 flags 2021fff0 grandstar True credits False stars 39
+vi 12518 poll 6002 level 34 flags 2021fff0 grandstar True credits True stars 39
+vi 12524 poll 6005 level 16 flags 2021fff0 grandstar True credits True stars 39
+vi 12539 poll 6005 level 16 flags 2021fff0 grandstar False credits True stars 39
+end vi 12819 poll 6140

@@ -1,0 +1,12 @@
+m64 sha1 a2190961daa689054f664192a66242a536393751 rr polls in file 5261 last input poll 5258
+vi 1 poll 0 level 0.0 flags 00000000 grandstar False credits False
+vi 14 poll 0 level 1.4 flags 00000000 grandstar False credits False
+vi 48 poll 0 level 1.0 flags 00000000 grandstar False credits False
+vi 58 poll 0 level 1.0 flags ffffffff grandstar False credits False
+vi 115 poll 0 level 1.0 flags 00000000 grandstar False credits False
+vi 197 poll 3 level 1.1 flags 00000000 grandstar False credits False
+vi 793 poll 223 level 16.1 flags 00000000 grandstar False credits False
+vi 4197 poll 1912 level 18.1 flags 00000000 grandstar False credits False
+vi 5179 poll 2395 level 16.1 flags 00000000 grandstar False credits False
+vi 10934 last input
+end vi 13535 poll 6558

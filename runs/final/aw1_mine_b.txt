@@ -1,0 +1,24 @@
+vi 0 poll 0 timer 0 level 0.0 act 00000000 flags 00000000 start runs/final/saveflag_run_aw1_checked.json polls 5279 last input 5276 sound mode 0
+vi 1 poll 0 timer 0 level 0.0 act 00000000 flags 00000000 level
+vi 1 poll 0 timer 0 level 0.0 act 00000000 flags 00000000 save flags changed
+vi 14 poll 0 timer 0 level 1.4 act 44804000 flags 00000000 level
+vi 48 poll 0 timer 0 level 1.0 act 00000000 flags 00000000 level
+vi 58 poll 0 timer 0 level 1.0 act 00000000 flags ffffffff save flags changed
+vi 115 poll 0 timer 0 level 1.0 act 00000000 flags 00000000 save flags changed
+vi 188 poll 1 timer 1 level 1.0 act 00000000 flags 00000000 STALL of 187 video frames ended
+vi 197 poll 3 timer 3 level 1.1 act 00000000 flags 00000000 level
+vi 489 poll 97 timer 97 level 1.1 act 00000000 flags 00000000 STALL of 97 video frames ended
+vi 804 poll 229 timer 229 level 16.1 act 00000000 flags 00000000 level
+vi 4209 poll 1918 timer 1918 level 18.1 act 00001300 flags 00000000 level
+vi 5011 poll 2311 timer 2311 level 18.1 act 010208b0 flags 80deb6b2 save flags changed
+vi 5171 poll 2391 timer 2391 level 16.1 act 010208b0 flags 80deb6b2 level
+vi 6042 poll 2812 timer 2812 level 6.1 act 00001321 flags 80deb6b2 level
+vi 6489 poll 3020 timer 3020 level 6.2 act 00001320 flags 80deb6b2 level
+vi 7133 poll 3339 timer 3339 level 21.2 act 00001300 flags 80deb6b2 level
+vi 7146 poll 3339 timer 3339 level 21.1 act 00001300 flags 80deb6b2 level
+vi 8843 poll 4179 timer 4179 level 34.1 act 00001300 flags 80deb6b2 level
+vi 11062 poll 5276 timer 5276 level 34.1 act 008008a9 flags 80deb6b2 LAST INPUT
+vi 11068 poll 5279 timer 5279 level 34.1 act 00001909 flags 80deb6b2 GRAND STAR
+vi 12550 poll 6020 timer 6020 level 34.1 act 00001909 flags 80deb6b2 CREDITS
+vi 12556 poll 6023 timer 6023 level 16.1 act 00001909 flags 80deb6b2 level
+vi 12951 poll 6208 timer 6208 level 16.1 act 00001918 flags 80deb6b2 END credits 12550 sound mode 1 still for 0

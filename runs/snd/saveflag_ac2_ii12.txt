@@ -1,0 +1,14 @@
+vi 0 poll 0 level 0 act 00000000 flags 00000000 dbg 00 start C:\data\N64\runs\library\saveflag_ac2.json ii 12 last input poll 5547
+vi 1 poll 0 level 0 act 00000000 flags 00000000 dbg 00 level -> 0
+vi 1 poll 0 level 0 act 00000000 flags 00000000 dbg 00 flags -> 0
+vi 1 poll 0 level 0 act 00000000 flags 00000000 dbg 00 dbg -> 0
+vi 1 poll 0 level 0 act 00000000 flags 00000000 dbg 00 star -> False
+vi 1 poll 0 level 0 act 00000000 flags 00000000 dbg 00 credits -> False
+vi 14 poll 0 level 1 act 44804000 flags 00000000 dbg 00 level -> 1
+vi 58 poll 0 level 1 act 00000000 flags ffffffff dbg 00 flags -> 4294967295
+vi 115 poll 0 level 1 act 00000000 flags 00000000 dbg 00 flags -> 0
+vi 807 poll 229 level 16 act 00000000 flags 00000000 dbg 00 level -> 16
+vi 4211 poll 1918 level 18 act 00001300 flags 00000000 dbg 00 level -> 18
+vi 5175 poll 2392 level 16 act 010208b0 flags 00000000 dbg 00 level -> 16
+vi 11514 poll 5547 level 16 act 300024d1 flags 00000000 dbg 00 LAST INPUT
+vi 14015 poll 6792 level 16 act 20001306 flags 00000000 dbg 00 END

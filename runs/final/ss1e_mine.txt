@@ -1,0 +1,15 @@
+vi 0 poll 0 level 0 act 00000000 dbg 00 start runs/stagesel_run_1_theend.json polls 4270 last input poll 4270
+vi 1 poll 0 level 0 act 00000000 dbg 00 level -> 0
+vi 1 poll 0 level 0 act 00000000 dbg 00 dbg -> 0
+vi 1 poll 0 level 0 act 00000000 dbg 00 star -> False
+vi 14 poll 0 level 1 act 44804000 dbg 00 level -> 1
+vi 792 poll 223 level 16 act 00000000 dbg 00 level -> 16
+vi 4196 poll 1912 level 18 act 00001300 dbg 00 level -> 18
+vi 4976 poll 2294 level 18 act 010208b0 dbg ab dbg -> 171
+vi 5186 poll 2390 level 26 act 010208b0 dbg ab level -> 26
+vi 5190 poll 2392 level 34 act 010208b0 dbg ab level -> 34
+vi 7459 poll 3510 level 34 act 00001909 dbg ab star -> True
+vi 8995 poll 4270 level 25 act 00001909 dbg ab level -> 25
+vi 8995 poll 4270 level 25 act 00001909 dbg ab LAST INPUT
+vi 9040 poll 4288 level 25 act 00000000 dbg ab star -> False
+vi 9996 poll 4765 level 25 act 00000000 dbg ab END
