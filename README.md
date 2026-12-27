@@ -1,3 +1,8 @@
+This run's .m64 was stolen by SuperMochi64 on twitter. The original is executed by @JimmyRu32318565.
+
+https://youtu.be/GU750lupDjM?is=4v6qZT4IG6k5cb7l
+
+
 # Super Mario 64 (US): two tool-assisted runs with the headset sound glitch
 
 | Run | Time | Ending | Write-up and input files |
